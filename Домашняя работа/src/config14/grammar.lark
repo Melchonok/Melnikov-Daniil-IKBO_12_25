@@ -1,0 +1,26 @@
+start: declaration* value
+declaration: "set" NAME "=" value ";"
+
+?value: NUMBER -> number
+      | dictionary
+      | calculation
+
+dictionary: "{" [entry ("," entry)* ","?] "}"
+entry: NAME "=>" value
+
+calculation: "?" "(" expression ")"
+?expression: "+" operand operand -> addition
+           | NAME operand operand -> function
+           | operand
+?operand: NUMBER -> number
+        | NAME -> reference
+        | dictionary
+        | calculation
+        | "(" expression ")"
+
+NAME: /[a-z]+/
+NUMBER: /-?(?:\d+\.\d*|\.\d+|\d+)(?:[eE][-+]?\d+)?/
+
+%import common.WS
+%ignore WS
+%ignore /#[^\r\n]*/
