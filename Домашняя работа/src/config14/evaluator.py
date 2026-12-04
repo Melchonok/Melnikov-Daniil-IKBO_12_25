@@ -67,7 +67,7 @@ class Evaluator(Interpreter):
         self.constants[name] = self.visit(value)
 
     def dictionary(self, tree: Tree) -> dict[str, Value]:
-        """Evaluate entries in their original order and reject duplicate keys."""
+        """Evaluate entries in order and reject duplicate keys."""
         result: dict[str, Value] = {}
         for entry in tree.children:
             token, value = entry.children
